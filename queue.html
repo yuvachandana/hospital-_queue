@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergency Queue - Hospital Emergency Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23d62839'/%3E%3Cpath d='M12 5v14M5 12h14' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="queue" data-title="Emergency Queue" data-subtitle="Waiting patients in heap priority order">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="content">
+    <header class="topbar" id="topbar"></header>
+    <main class="page">
+      <div class="card">
+        <div class="next-card">
+          <div class="who" id="nextInfo"></div>
+          <button class="btn btn-lg btn-treat" id="btnTreat">Treat Next Patient</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Waiting queue</h2>
+          <div class="toolbar" style="margin:0">
+            <select class="input" id="levelFilter" aria-label="Filter by level"></select>
+            <button class="btn btn-ghost btn-sm" id="btnRefresh">Refresh</button>
+          </div></div>
+        <div class="note" id="queueNote"></div>
+        <div id="queueTable"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Currently in treatment</h2></div>
+        <div id="inTreatment"></div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="js/common.js"></script>
+<script src="js/queue.js"></script>
+</body>
+</html>
