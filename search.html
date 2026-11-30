@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Patient - Hospital Emergency Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23d62839'/%3E%3Cpath d='M12 5v14M5 12h14' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="search" data-title="Search Patient" data-subtitle="Instant lookup by Patient ID using the HashMap">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="content">
+    <header class="topbar" id="topbar"></header>
+    <main class="page">
+      <div class="grid-2-1">
+        <div>
+          <div class="card">
+            <h2>Find a patient by ID</h2>
+            <form id="searchForm" class="toolbar" style="margin-bottom:0">
+              <input class="input grow" id="searchId" placeholder="e.g. P005" autocomplete="off" aria-label="Patient ID">
+              <button class="btn" type="submit">Search</button>
+            </form>
+          </div>
+          <div id="result"></div>
+        </div>
+        <div class="card">
+          <h2>How the lookup works</h2>
+          <p>The ID is turned into a <b>hash code</b>, which picks a <b>bucket</b> in the table. Only that bucket is checked, so the record is found without scanning all patients.</p>
+          <p><b>HashMap get() = average O(1)</b> (constant time), whether there are 10 or 10,000 patients. Worst case O(n) happens only if many keys collide in one bucket.</p>
+          <div id="lookupTrace" class="hint">Run a search to see the hash steps.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="js/common.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>
