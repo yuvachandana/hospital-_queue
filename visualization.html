@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSA Visualization - Hospital Emergency Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23d62839'/%3E%3Cpath d='M12 5v14M5 12h14' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="viz" data-title="DSA Visualization" data-subtitle="See the heap and the HashMap work">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="content">
+    <header class="topbar" id="topbar"></header>
+    <main class="page">
+      <div class="card">
+        <h2>How a patient flows through the data structures</h2>
+        <div class="flow" id="flow"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Min-Heap (Priority Queue)</h2>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnInsert">Insert Patient</button>
+            <button class="btn btn-sm btn-treat" id="btnExtract">Extract Highest Priority</button>
+            <button class="btn btn-sm btn-soft" id="btnPeek">Peek</button>
+            <button class="btn btn-sm btn-ghost" id="btnClearHeap">Clear Heap</button>
+          </div></div>
+        <div class="note">The root (index 0) is always the most urgent patient. Parent of node <code>i</code> is <code>(i-1)/2</code>; children are <code>2i+1</code> and <code>2i+2</code>. Each node shows <b>Patient ID</b> and <b>priority</b>. <b>Click a node</b> to change that patient's priority and watch heapify move it.</div>
+        <div class="tree-box" id="tree"></div>
+        <h3 style="margin-top:16px">Heap array</h3>
+        <div class="array-view" id="array"></div>
+        <div class="grid-2" style="margin-top:16px">
+          <div><h3>Last operation</h3><p id="lastOp" class="hint"></p><ol class="trace" id="trace"></ol></div>
+          <div><h3>Heap facts</h3><div id="heapFacts"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>HashMap: Patient ID &rarr; Patient record</h2></div>
+        <div class="grid-2">
+          <div>
+            <form id="lookupForm" class="toolbar">
+              <input class="input grow" id="lookupId" placeholder="Search a Patient ID, e.g. P003" autocomplete="off" aria-label="Patient ID">
+              <button class="btn" type="submit">Lookup</button>
+            </form>
+            <div id="lookupOut" class="hint">Enter an ID to see how the HashMap finds it. Average search = <b>O(1)</b>.</div>
+          </div>
+          <div id="mapFacts"></div>
+        </div>
+        <div id="mapTable" style="margin-top:14px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Complexity analysis</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Operation</th><th>Data structure</th><th>Time complexity</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Patient insertion (record)</td><td>HashMap</td><td><b>Average O(1)</b></td><td>Hash the ID, store in a bucket</td></tr>
+            <tr><td>Patient search by ID</td><td>HashMap</td><td><b>Average O(1)</b></td><td>Hash the ID, jump to the bucket</td></tr>
+            <tr><td>Patient deletion</td><td>HashMap + Heap</td><td><b>O(1) + O(log n)</b></td><td>Remove record; remove from heap via position map</td></tr>
+            <tr><td>Heap insertion</td><td>Min-Heap</td><td><b>O(log n)</b></td><td>Heapify-up climbs at most the tree height</td></tr>
+            <tr><td>Heap extraction (treat next)</td><td>Min-Heap</td><td><b>O(log n)</b></td><td>Heapify-down sinks at most the tree height</td></tr>
+            <tr><td>Peek (who is next?)</td><td>Min-Heap</td><td><b>O(1)</b></td><td>The answer is always the root</td></tr>
+            <tr><td>Priority update</td><td>HashMap + Heap</td><td><b>O(log n)</b></td><td>Position map gives the index in O(1), then heapify-up/down</td></tr>
+            <tr><td>Show the full ordered queue</td><td>Heap copy</td><td><b>O(n log n)</b></td><td>n extractions from a copy (display only)</td></tr>
+            <tr><td>Space</td><td>HashMap + Heap + position map</td><td><b>O(n)</b></td><td>One shared Patient object per patient</td></tr>
+          </tbody></table></div>
+        <h3 style="margin-top:16px">Why a heap instead of sorting the list every time?</h3>
+        <p>Sorting the whole list after each arrival or each treatment costs <b>O(n log n)</b>. A heap repairs itself locally in <b>O(log n)</b> and answers "who is next?" in <b>O(1)</b>. For 10,000 waiting patients that is roughly 14 steps instead of about 130,000 per operation.</p>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="js/common.js"></script>
+<script src="js/visualization.js"></script>
+</body>
+</html>
