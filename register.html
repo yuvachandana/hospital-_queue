@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register Patient - Hospital Emergency Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23d62839'/%3E%3Cpath d='M12 5v14M5 12h14' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register" data-title="Register Patient" data-subtitle="Create a record: HashMap + Heap insert">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="content">
+    <header class="topbar" id="topbar"></header>
+    <main class="page">
+      <div class="grid-2-1">
+        <div class="card">
+          <h2>New emergency patient</h2>
+          <p class="hint">Fields marked <span style="color:var(--danger)">*</span> are required. The patient is stored in the HashMap and inserted into the heap.</p>
+          <form id="regForm"></form>
+          <div class="btn-row" style="margin-top:18px">
+            <button class="btn" id="btnRegister" type="button">Register patient</button>
+            <button class="btn btn-ghost" id="btnClear" type="button">Clear form</button>
+          </div>
+          <div id="regResult" style="margin-top:16px"></div>
+        </div>
+        <div class="card">
+          <h2>What happens on submit?</h2>
+          <ol class="lookup-steps">
+            <li>Input is validated (ID, name, age, phone, level...).</li>
+            <li>A <code>Patient</code> object is created.</li>
+            <li>It is stored in the <b>HashMap</b>: ID &rarr; record.</li>
+            <li>It is inserted into the <b>Min-Heap</b> (heapify-up).</li>
+            <li>Dashboard and queue update automatically.</li>
+          </ol>
+          <h2 style="margin-top:18px">Priority levels</h2>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="js/common.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>
